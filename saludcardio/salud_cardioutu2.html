@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud Comunitaria 💓</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-b from-red-100 via-pink-100 to-white min-h-screen font-sans text-gray-800">
+  <header class="bg-red-500 text-white py-10 shadow-lg flex flex-col md:flex-row items-center justify-center md:space-x-6 text-center md:text-left px-6">
+    <div>
+      <h1 class="text-5xl font-extrabold uppercase tracking-wide">SALUD COMUNITARIA 🩺</h1>
+    </div>
+    <div class="mt-3 md:mt-0 md:border-l md:border-white md:pl-6">
+      <p class="text-lg font-medium">2ndo de Bachillerato de Asistencia Comunitaria y Promoción en Salud</p>
+      <p class="text-sm italic">Colonia, El General, UTU 2</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto py-10 px-6">
+    <section class="bg-white shadow-lg rounded-2xl p-6">
+      <h2 class="text-2xl font-semibold mb-6 text-red-600">Formulario de Evaluación 🧾</h2>
+      
+      <form id="formSalud" class="space-y-6">
+        <!-- Datos personales -->
+        <div>
+          <label class="block font-medium">Nombre (opcional)</label>
+          <input type="text" id="nombre" placeholder="Tu nombre" class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-medium">Edad</label>
+            <input type="number" id="edad" required class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+          </div>
+          <div>
+            <label class="block font-medium">Peso (kg)</label>
+            <input type="number" id="peso" step="0.1" required class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+          </div>
+          <div>
+            <label class="block font-medium">Altura (cm)</label>
+            <input type="number" id="altura" required class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+          </div>
+          <div>
+            <label class="block font-medium">IMC (automático)</label>
+            <input type="text" id="imc" readonly class="w-full border border-gray-300 rounded-lg p-2 mt-1 bg-gray-100">
+          </div>
+        </div>
+
+        <!-- Sueño -->
+        <div>
+          <label class="block font-medium">Horas de sueño promedio (por noche)</label>
+          <input type="number" id="sueno" min="0" max="24" required class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+        </div>
+
+        <!-- Actividad física -->
+        <div>
+          <label class="block font-medium">Horas de actividad física por semana</label>
+          <input type="number" id="actividad" min="0" required class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+        </div>
+
+        <!-- Pantallas -->
+        <div>
+          <label class="block font-medium">Horas de uso de pantallas (por día)</label>
+          <input type="number" id="pantallas" min="0" required class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400">
+        </div>
+
+        <!-- Factores de riesgo -->
+        <div>
+          <label class="block font-medium mb-2">Factores de riesgo (marcá los que correspondan):</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label><input type="checkbox" class="mr-2" value="tabaco">Consumo de tabaco</label>
+            <label><input type="checkbox" class="mr-2" value="alcohol">Consumo de alcohol</label>
+            <label><input type="checkbox" class="mr-2" value="comida">Comida poco saludable</label>
+            <label><input type="checkbox" class="mr-2" value="sustancias">Otras sustancias</label>
+            <label><input type="checkbox" class="mr-2" value="sedentarismo">Sedentarismo</label>
+          </div>
+        </div>
+
+        <!-- Comentarios -->
+        <div>
+          <label class="block font-medium">Comentarios adicionales</label>
+          <textarea id="comentarios" rows="3" placeholder="Observaciones o cambios relevantes" class="w-full border border-gray-300 rounded-lg p-2 mt-1 focus:ring-2 focus:ring-red-400"></textarea>
+        </div>
+
+        <!-- Botón -->
+        <div class="text-center">
+          <button type="button" onclick="evaluarEstiloDeVida()" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-2 rounded-lg transition">Evaluar Estilo de Vida ❤️</button>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <div id="resultado" class="mt-6 text-center text-lg font-semibold"></div>
+
+      <!-- Consejos -->
+      <div id="consejos" class="mt-6 bg-pink-50 border border-pink-200 rounded-xl p-4 text-gray-700 hidden">
+        <h3 class="text-xl font-bold text-red-600 mb-2">💡 Consejos para mejorar tu estilo de vida:</h3>
+        <ul id="listaConsejos" class="list-disc pl-6 space-y-1"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-red-500 text-white text-center py-4 mt-10">
+    <p class="text-sm">💓 Proyecto Salud Comunitaria - Evaluación de Estilo de Vida 2025</p>
+  </footer>
+
+  <script>
+    // Calcular IMC automático
+    const pesoInput = document.getElementById('peso');
+    const alturaInput = document.getElementById('altura');
+    const imcInput = document.getElementById('imc');
+
+    function calcularIMC() {
+      const peso = parseFloat(pesoInput.value);
+      const altura = parseFloat(alturaInput.value) / 100;
+      if (!peso || !altura) return;
+      const imc = (peso / (altura * altura)).toFixed(2);
+      imcInput.value = imc;
+    }
+
+    pesoInput.addEventListener('input', calcularIMC);
+    alturaInput.addEventListener('input', calcularIMC);
+
+    // Evaluación del estilo de vida + consejos
+    function evaluarEstiloDeVida() {
+      const imc = parseFloat(imcInput.value);
+      const sueno = parseFloat(document.getElementById('sueno').value);
+      const actividad = parseFloat(document.getElementById('actividad').value);
+      const pantallas = parseFloat(document.getElementById('pantallas').value);
+      const factores = document.querySelectorAll('input[type="checkbox"]:checked');
+
+      let puntaje = 10;
+
+      if (imc < 18.5 || imc > 25) puntaje -= 2;
+      if (sueno < 6 || sueno > 9) puntaje -= 1;
+      if (actividad < 3) puntaje -= 2;
+      else if (actividad < 5) puntaje -= 1;
+      if (pantallas > 6) puntaje -= 2;
+      else if (pantallas > 4) puntaje -= 1;
+      puntaje -= factores.length;
+
+      if (puntaje < 1) puntaje = 1;
+      if (puntaje > 10) puntaje = 10;
+
+      let mensaje = `Tu puntaje de estilo de vida es: ${puntaje}/10. `;
+      let consejos = [];
+
+      if (puntaje >= 8) {
+        mensaje += "Excelente 💪 Tu estilo de vida es muy saludable.";
+        consejos = [
+          "Seguí con tu rutina de ejercicio y descanso.",
+          "Continuá comiendo balanceado y controlando el estrés.",
+          "Podés sumar meditación o yoga para mantener el equilibrio mental."
+        ];
+      } else if (puntaje >= 5) {
+        mensaje += "Bueno 😊 Podés mejorar algunos hábitos.";
+        consejos = [
+          "Dormí entre 7 y 8 horas cada noche.",
+          "Evitá el consumo excesivo de pantallas antes de dormir.",
+          "Aumentá tu actividad física a 30 minutos diarios.",
+          "Comé más frutas, verduras y menos ultraprocesados.",
+          "Reducí el consumo de alcohol o tabaco."
+        ];
+      } else {
+        mensaje += "Cuidado ⚠️ Necesitás hacer algunos cambios para cuidar tu salud.";
+        consejos = [
+          "Intentá moverte más: caminatas, bicicleta o baile varias veces por semana.",
+          "Evitá fumar y moderá el alcohol.",
+          "Dormí mejor: descansá al menos 7 horas.",
+          "Pedí apoyo médico o nutricional si lo necesitás.",
+          "Limitá el uso de pantallas y hacé pausas activas.",
+          "Incorporá alimentos naturales y reducí las comidas rápidas."
+        ];
+      }
+
+      document.getElementById("resultado").textContent = mensaje;
+
+      // Mostrar consejos
+      const lista = document.getElementById("listaConsejos");
+      lista.innerHTML = "";
+      consejos.forEach(c => {
+        const li = document.createElement("li");
+        li.textContent = c;
+        lista.appendChild(li);
+      });
+
+      document.getElementById("consejos").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
